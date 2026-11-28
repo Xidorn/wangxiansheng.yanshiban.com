@@ -1,0 +1,22 @@
+/* Wang CMS: isolated code presentation, shared by both original themes and editor. */
+:is(.entry-content,.wx-text,.md-output) pre{box-sizing:border-box;max-width:100%;min-width:0;overflow-x:auto;white-space:pre!important;overflow-wrap:normal;word-break:normal;tab-size:4;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+:is(.entry-content,.wx-text,.md-output) :not(pre)>code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.92em;overflow-wrap:anywhere;background:#f5f7fa;color:#334155;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px}
+:is(.entry-content,.wx-text,.md-output) pre code{display:block;margin:0;padding:0!important;border:0!important;background:transparent!important;color:inherit!important;box-shadow:none!important;white-space:pre!important;font:inherit;overflow-wrap:normal;word-break:normal}
+.wang-codebox{box-sizing:border-box;max-width:100%;min-width:0;margin:.8em 0;border:1px solid #e2e8f0;border-radius:7px;background:#f8fafc;color:#263244;overflow:hidden}
+.wang-codebar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;background:#f0f3f7;border-bottom:1px solid #e2e8f0;line-height:1.4;font:12px/1.4 system-ui,sans-serif}
+.wang-code-language{font-weight:600;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wang-codebar .wang-code-copy{appearance:none;flex:none;min-width:48px;padding:3px 9px;margin:0;border:1px solid #dbe3ec;border-radius:5px;background:#fff;color:#536478;font:12px/1.4 system-ui,sans-serif;box-shadow:none;cursor:pointer;text-transform:none}
+.wang-codebar .wang-code-copy:hover,.wang-codebar .wang-code-copy:focus-visible{background:#edf2f7;color:#253c48;border-color:#b8c7d6}
+.wang-codebar .wang-code-copy.is-copied{color:#15803d;border-color:#bbf7d0;background:#f0fdf4}
+:is(.entry-content,.wx-text,.md-output) .wang-codebox pre{margin:0!important;padding:12px 14px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#f8fafc!important;color:#263244!important;font-size:13px!important;line-height:1.65!important;white-space:pre!important;overflow:auto!important}
+.wang-codebox pre::before{display:none!important}
+.wang-highlight .token.comment,.wang-highlight .token.prolog,.wang-highlight .token.doctype,.wang-highlight .token.cdata{color:#61758b;font-style:italic}
+.wang-highlight .token.keyword,.wang-highlight .token.atrule,.wang-highlight .token.important{color:#7c3aed;font-weight:600}
+.wang-highlight .token.string,.wang-highlight .token.char,.wang-highlight .token.attr-value,.wang-highlight .token.regex,.wang-highlight .token.inserted{color:#047857}
+.wang-highlight .token.number,.wang-highlight .token.boolean,.wang-highlight .token.constant{color:#b45309}
+.wang-highlight .token.function,.wang-highlight .token.class-name,.wang-highlight .token.builtin{color:#1754a3}
+.wang-highlight .token.tag,.wang-highlight .token.property,.wang-highlight .token.deleted{color:#b4234b}
+.wang-highlight .token.attr-name,.wang-highlight .token.selector,.wang-highlight .token.variable{color:#805a16}
+.wang-highlight .token.operator,.wang-highlight .token.punctuation{color:#526477}
+.wang-copy-buffer{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none}
+@media(max-width:600px){:is(.entry-content,.wx-text,.md-output) .wang-codebox pre{font-size:12.5px!important;padding:10px 11px!important}.wang-codebar{padding:5px 8px}}
