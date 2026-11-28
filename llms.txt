@@ -1,6 +1,6 @@
 # 王先生
 
-> 
+> wangxiansheng.com
 
 ## 内容
 - [CentOS 使用 BIND 自建 DNS，将任意域名解析到固定 IP](https://demo.wangxiansheng.tech/tcrkwgtxd7.html)
