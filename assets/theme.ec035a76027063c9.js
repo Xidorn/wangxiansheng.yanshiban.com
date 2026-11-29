@@ -1,3 +1,82 @@
+(()=>{'use strict';
+  let ui={};try{ui=JSON.parse(document.getElementById('wmou-front-i18n')?.textContent||'{}');}catch(e){}
+  const tr=(key,fallback)=>typeof ui[key]==='string'?ui[key]:fallback;
+  // Progressive enhancement: without JS the mobile navigation stays visible.
+  if(document.body)document.body.classList.add('wmou-js');
+  // Keep the platform-owned module links untouched; avoid a full-document scan.
+  // The native Z-BlogPHP SearchPanel can use <label><input name="q"></label>
+  // plus <input type="submit">. Keep these nodes *in place* to preserve
+  // labels, plugin handlers, fields, and original form semantics. The CSS
+  // styles the unmodified HTML even if this script fails or is cached.
+  document.querySelectorAll('.wmou-module[data-module="searchpanel"] form, .wmou-module#divSearchPanel form, form.search-inline').forEach(form=>{
+    const field=form.querySelector('input[name="q"],input[type="search"],input#edtSearch');
+    if(!field)return;
+    form.classList.add('wmou-search-form');
+    form.setAttribute('role','search');
+    if(!field.getAttribute('placeholder')||/[\u3400-\u9fff]/.test(field.getAttribute('placeholder'))||['Search articles or keywords','Search this site','Search article titles or content'].includes(field.getAttribute('placeholder')))field.setAttribute('placeholder',tr('search_articles_keywords','Search articles or keywords'));
+    if(!field.getAttribute('aria-label')||/[\u3400-\u9fff]/.test(field.getAttribute('aria-label')))field.setAttribute('aria-label',tr('enter_keywords','Enter keywords'));
+    const submit=form.querySelector('button[type="submit"],input[type="submit"],button:not([type])');
+    if(submit){
+      submit.setAttribute('title',tr('search_articles','Search articles'));
+      submit.setAttribute('aria-label',tr('submit_search','Submit search'));
+      if(submit.tagName==='INPUT' && /[\u3400-\u9fff]/.test(submit.value))submit.value=tr('search','Search');
+    }
+  });
+  // Mobile sidebar hiding is handled by the critical CSS (avoids JS layout writes).
+  // Make the clean blog entry clickable without intercepting its real nested links.
+  document.querySelectorAll('.article-card[data-wmou-card-url]').forEach(card=>{
+    const go=()=>{const url=card.getAttribute('data-wmou-card-url');if(url){location.assign(url);}};
+    card.addEventListener('click',event=>{
+      if(event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+      if(event.target.closest('a,button,input,textarea,select,[contenteditable],summary'))return;
+      go();
+    });
+    card.addEventListener('keydown',event=>{
+      if(event.target!==card)return;
+      if(event.key==='Enter'){event.preventDefault();go();}
+    });
+  });
+  const button=document.querySelector('[data-mobile-toggle]');
+  const menu=document.querySelector('[data-mobile-nav]');
+  if(button&&menu){
+    const close=()=>{button.setAttribute('aria-expanded','false');button.setAttribute('aria-label',tr('open_nav_menu','Open navigation menu'));button.setAttribute('title',tr('open_nav_menu','Open navigation menu'));menu.classList.remove('is-open');};
+    button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?tr('close_nav_menu','Close navigation menu'):tr('open_nav_menu','Open navigation menu'));button.setAttribute('title',open?tr('close_nav_menu','Close navigation menu'):tr('open_nav_menu','Open navigation menu'));menu.classList.toggle('is-open',open);});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+    menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+  }
+  document.querySelectorAll('[data-copy-link]').forEach(copy=>copy.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(location.href);copy.textContent=tr('link_copied','Link copied');}
+    catch(e){copy.textContent=tr('copy_failed','Copy failed');}
+    window.setTimeout(()=>{copy.textContent=tr('copy_link','Copy link');},2200);
+  }));
+  const tocLinks=[...document.querySelectorAll('.reading-toc-nav .toc-list a,.mobile-toc .toc-list a')];
+  if(tocLinks.length&&'IntersectionObserver' in window){
+    const linkTargets=[];const byId=new Map();
+    for(const a of tocLinks){
+      let url;try{url=new URL(a.getAttribute('href')||'',location.href);}catch(e){continue;}
+      if(url.origin!==location.origin||url.pathname!==location.pathname||!url.hash)continue;
+      let id='';try{id=decodeURIComponent(url.hash.slice(1));}catch(e){id=url.hash.slice(1);}
+      const node=document.getElementById(id);if(!node)continue;
+      linkTargets.push({a,node,id});if(!byId.has(id))byId.set(id,[]);byId.get(id).push(a);
+    }
+    const nodes=[...new Set(linkTargets.map(x=>x.node))];
+    if(nodes.length){
+      let pending=false,lastActive='';
+      const update=()=>{
+        if(pending)return;pending=true;
+        requestAnimationFrame(()=>{
+          pending=false;let active=nodes[0];
+          for(const node of nodes){if(node.getBoundingClientRect().top<120)active=node;else break;}
+          if(!active||active.id===lastActive)return;lastActive=active.id;
+          for(const [id,anchors] of byId){const yes=id===active.id;for(const a of anchors){a.classList.toggle('is-active',yes);if(yes)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}}
+        });
+      };
+      const observer=new IntersectionObserver(update,{rootMargin:'-110px 0px -60% 0px',threshold:0});
+      nodes.forEach(node=>observer.observe(node));update();
+    }
+  }
+})();
+
 function shardMayMatch(shard,query){if(!shard.grams||typeof atob!=='function'||typeof TextEncoder==='undefined')return true;try{const bits=atob(shard.grams);if(bits.length!==4096)return true;for(const run of (query.match(/[a-z0-9\u3400-\u9fff]{3,}/g)||[])){for(let i=2;i<run.length;i++){let h=0;for(const b of new TextEncoder().encode(run.slice(i-2,i+1)))h=(h*31+b)&32767;if(!(bits.charCodeAt(h>>3)&(1<<(h&7))))return false;}}return true;}catch{return true;}}
 'use strict';
 const toggle=document.querySelector('.nav-toggle'),nav=document.querySelector('.nav');
