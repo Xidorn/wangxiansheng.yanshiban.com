@@ -1,0 +1,29 @@
+.ico{width:18px;height:18px;vertical-align:middle}
+.cms-archive-crumb{padding-top:29px}
+.cms-archive-crumb .breadcrumbs{margin-bottom:0}
+.wmou-archive .blog-sidebar{padding-top:35px}
+.wmou-archive .archive-intro{padding-top:20px}
+.cms-pagination a,.cms-pagination span,.listing-pagination>a{display:inline-flex;align-items:center;justify-content:center;min-width:39px;min-height:39px;padding:0 11px;border:1px solid var(--line);border-radius:6px;font-size:12px}
+.cms-pagination span{background:var(--ink-strong);color:#fff}
+.cms-chips,.cms-friends{display:flex;flex-wrap:wrap;gap:10px 18px;padding:15px 0}
+.cms-chips a{padding:6px 12px;background:var(--surface-soft);border-radius:5px}
+.cms-search-box input{width:100%;border:1px solid var(--line);border-radius:5px;padding:12px}
+.cms-search-box #results a{display:block;padding:13px 0;border-bottom:1px solid var(--line)}
+.cms-search-box #results{margin-top:15px}
+.nav-items a[aria-current=page]{color:var(--ink-strong);font-weight:700}
+.wmou-body .blog-layout{min-height:65vh}
+.entry-content .md-table-scroll{overflow:auto}
+.nav-brand-h1 a{color:inherit}
+.wmou-body .not-found{display:block}
+.wmou-body .not-found h1{font-size:48px}
+@media(max-width:760px){.wmou-archive .blog-sidebar{padding-top:0}
+.cms-archive-crumb{padding-top:15px}}
+.nav-brand a,.nav-brand:not(h1){display:inline-flex;align-items:center;gap:9px}
+.cms-brand-logo{max-width:120px;max-height:36px;width:auto;height:auto;object-fit:contain}
+.footer-bottom .cms-friends{justify-content:center;align-items:center;gap:6px 18px;padding:0;margin:0 0 12px;line-height:1.7;overflow-wrap:anywhere}
+.footer-bottom .cms-friends a{max-width:100%;color:var(--muted)}
+.footer-bottom .cms-friends a:hover{color:var(--ink-strong);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.footer-bottom .cms-friends{gap:6px 12px;margin-bottom:10px}}
+.wmou-module[data-module="friends"] .friend-links-list{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:0;padding:0}
+.wmou-module[data-module="friends"] .friend-links-list a{display:inline-block;max-width:100%;line-height:1.65;overflow-wrap:anywhere;white-space:normal}
+.wmou-module[data-module="friends"] .friend-links-list a:hover{text-decoration:underline}
