@@ -128,11 +128,11 @@ h1,h2,h3,h4{overflow-wrap:anywhere}
 .breadcrumbs a:hover{color:var(--accent)}
 .breadcrumbs .bc-current{color:var(--ink)}
 .bc-separator{color:var(--line-strong)}
-.reading-layout{display:grid;grid-template-columns:185px minmax(0,1fr) var(--sidebar-width);column-gap:31px;align-items:start}
+.reading-layout{--reading-gap:31px;display:grid;grid-template-columns:185px minmax(0,1fr) var(--sidebar-width);column-gap:var(--reading-gap);align-items:stretch}
 .reading-layout.no-toc{grid-template-columns:minmax(0,1fr) var(--sidebar-width);margin-left:0}
 .reading-layout.no-right-sidebar{grid-template-columns:185px minmax(0,1fr)}
 .reading-layout.no-toc.no-right-sidebar{display:block}
-.reading-toc{position:sticky;top:24px;max-height:calc(100vh - 50px);overflow:auto;scrollbar-width:thin}
+.reading-toc{position:relative;min-width:0;max-height:none;overflow:visible}
 .reading-toc-nav{padding:0 0 10px;border-left:1px solid var(--line)}
 .toc-title{padding:0 10px 11px;color:var(--ink);font-size:12.5px;font-weight:700}
 .toc-list{margin:0;padding:0;list-style:none}
@@ -202,7 +202,7 @@ h1,h2,h3,h4{overflow-wrap:anywhere}
 .not-found-actions{margin:21px 0}
 .primary-link{color:var(--accent);font-weight:650}
 .not-found-art{font-size:170px;font-weight:800;line-height:1;color:var(--line)}
-@media(max-width:1300px){.reading-layout{grid-template-columns:148px minmax(0,1fr) var(--sidebar-width);column-gap:23px}
+@media(max-width:1300px){.reading-layout{--reading-gap:23px;grid-template-columns:148px minmax(0,1fr) var(--sidebar-width)}
 .reading-layout.no-right-sidebar{grid-template-columns:148px minmax(0,1fr)}
 .blog-layout{column-gap:29px}
 .blog-sidebar,.reading-side{padding-left:0;border:0}}
@@ -340,7 +340,7 @@ body.wmou-index #main-content > .blog-layout > .blog-sidebar{padding-top:27px}
 .reading-layout .single-article,.reading-layout .single-heading,.reading-layout .entry-content,.reading-layout .single-article .tag-links,.reading-layout .single-article .post-adjacent{width:100%;max-width:100%;min-width:0}
 .entry-content :is(p,li,blockquote){max-width:none}
 .single-main{container-type:inline-size;container-name:wmou-article}
-@container wmou-article (max-width:1200px){.reading-layout:not(.no-toc){grid-template-columns:minmax(0,1fr) var(--sidebar-width);column-gap:26px}
+@container wmou-article (max-width:1200px){.reading-layout:not(.no-toc){--reading-gap:26px;grid-template-columns:minmax(0,1fr) var(--sidebar-width)}
 .reading-layout .reading-toc{display:none}
 .reading-layout.no-right-sidebar{display:block}
 .reading-layout .mobile-toc{display:block;margin:0 0 23px;border-bottom:1px solid var(--line)}
@@ -492,8 +492,14 @@ html[dir="rtl"] .reading-toc-nav .toc-toggle:not([open]) .toc-title::after{trans
 .page-number.page-edge{padding-inline:7px;font-size:10.2px}}
 @media(prefers-reduced-motion:reduce){.page-number{transition:none}}
 
-/* QH204 reading layout: independent sibling columns, aligned top edges. */
-.reading-layout{align-items:start}
+/* QH204 reading layout: independent sibling columns with a shared natural grid height.
+   No sticky/scrollable directory: the entire reading page uses document scrolling. */
+.reading-layout>.reading-toc,.reading-layout>.reading-side{position:relative;align-self:stretch;max-height:none;overflow:visible}
+.reading-layout>.single-article{align-self:stretch;display:flow-root}
+/* Quiet full-height rules in the existing gutters, without reducing content widths. */
+.reading-layout>.reading-toc::after,.reading-layout>.reading-side::before{content:"";position:absolute;inset-block:0;width:1px;background:var(--line-soft);pointer-events:none}
+.reading-layout>.reading-toc::after{inset-inline-end:calc(var(--reading-gap) / -2)}
+.reading-layout>.reading-side::before{inset-inline-start:calc(var(--reading-gap) / -2)}
 .reading-layout>.single-article,.reading-layout>.reading-side,.reading-layout>.reading-toc{min-width:0;margin-top:0;padding-top:0}
 .reading-layout .single-heading{margin:0 0 20px;padding:0;min-width:0}
 .reading-layout .single-heading h1{margin-top:0;overflow-wrap:anywhere}
@@ -503,11 +509,11 @@ html[dir="rtl"] .reading-toc-nav .toc-toggle:not([open]) .toc-title::after{trans
 .reading-layout .toc-title,.reading-layout .mobile-toc summary{display:flex;align-items:center;gap:8px;justify-content:space-between;min-height:40px;padding:8px 0;line-height:1.5;list-style:none}
 .reading-layout .toc-title .toc-label{flex:1;min-width:0;overflow-wrap:anywhere}
 .reading-layout .toc-count{font-size:10px;font-weight:500;color:var(--subtle);white-space:nowrap}
-.reading-layout .toc-toggle[open] .toc-list{border-left:1px solid var(--line);margin-top:6px}
+.reading-layout .toc-toggle[open] .toc-list{border-inline-start:1px solid var(--line);margin-top:6px}
 .reading-layout .toc-toggle:not([open]){border-bottom:1px solid var(--line)}
 .reading-layout .mobile-toc summary::after{content:"";width:6px;height:6px;flex:none;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg)}
 .reading-layout .mobile-toc[open] summary::after{transform:rotate(45deg)}
-.reading-layout .mobile-toc .toc-list{max-height:260px;overflow:auto;padding-bottom:10px}
+.reading-layout .mobile-toc .toc-list{max-height:none;overflow:visible;padding-bottom:10px}
 .reading-layout .mobile-toc .toc-deep a{padding-left:28px}
 .reading-layout .entry-content img{max-width:100%;height:auto}
 .reading-layout .entry-content pre{max-width:100%;overflow:auto}
