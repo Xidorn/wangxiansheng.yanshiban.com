@@ -2,7 +2,7 @@
 
 > wangxiansheng.com
 
-## 内容
+## Content
 - [关于我](https://demo.wangxiansheng.tech/guanyu.html): 我做网站运营与网络营销十余年，主要精力一直放在一件事上：让内容在搜索结果里被找到，并且带来可衡量的业务结果。从早期的 SEO、SEM，到这两年的 GEO（生成式引擎优化）与 AEO（答案引擎优化），方法在变，但判断标准没变——流量是否真实、线索是否有效、成本是否可控。 我在做什么 目前的工作大致覆盖四块： GEO / …
 - [CentOS 使用 BIND 自建 DNS，将任意域名解析到固定 IP](https://demo.wangxiansheng.tech/tcrkwgtxd7.html): 本文以 CentOS 为例，通过 BIND 搭建自定义 DNS。客户端使用该 DNS 后，查询任意域名都会返回指定的 IPv4 和 IPv6 地址。 例如查询： 统一返回： 192.0.2.10 和 2001:db8::10 是文档示例地址，部署时必须替换为真实 IP。 1. 安装 BIND CentOS 7： Cen…
 - [测试图片上传](https://demo.wangxiansheng.tech/articles/post-7fc720408fca71cc.html): 测试图片上传
