@@ -521,3 +521,11 @@ html[dir="rtl"] .reading-toc-nav .toc-toggle:not([open]) .toc-title::after{trans
 .reading-layout .reading-side>.wmou-module:first-child>.module-title{margin-top:0;padding-top:0;line-height:21px}
 @container wmou-article (max-width:1200px){.reading-layout.no-right-sidebar{display:block}}
 @media(max-width:1024px){.reading-layout .single-heading{margin-bottom:16px}.reading-layout .mobile-toc{margin-bottom:20px}}
+
+/* Standalone pages start with H1, not a category. Trim the excess leading
+   of the first title line for optical alignment with the desktop TOC.
+   Keep the post title and mobile typography unchanged. */
+@media(min-width:1025px){
+  .reading-layout .single-page .single-heading h1{line-height:1.2}
+  html[lang="en"] .reading-layout .single-page .single-heading h1{position:relative;top:-.08em;line-height:1.2}
+}
